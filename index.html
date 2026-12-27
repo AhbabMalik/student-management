@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#080d14" />
+  <title>RealDrive 3D — Racing Simulator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <main id="game-shell">
+    <div id="game-container" aria-label="3D racing game"></div>
+    <div class="vignette"></div>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="RealDrive home"><span class="brand-mark">R</span><span>REAL<span class="brand-accent">DRIVE</span><small>3D RACING SIMULATOR</small></span></a>
+      <div class="top-status"><span class="live-dot"></span> SIMULATION READY <span class="status-divider">/</span> FREE DRIVE</div>
+      <button id="sound-toggle" class="icon-button" aria-label="Toggle sound">♪ <span>SOUND ON</span></button>
+    </header>
+
+    <section id="menu-screen" class="screen">
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> THE OPEN ROAD IS YOURS</p>
+        <h1>OWN THE<br><em>ROAD.</em></h1>
+        <p class="hero-description">Feel the drive. Find your line. Take control of a high-performance machine in a living 3D world.</p>
+        <div class="hero-actions">
+          <button id="start-button" class="primary-button">START ENGINE <span>↗</span></button>
+          <div class="key-hint">NO DOWNLOAD REQUIRED <span>•</span> PLAY IN BROWSER</div>
+        </div>
+      </div>
+      <div class="car-label"><span class="label-line"></span><div><strong>GT-R // SPORT</strong><small>FRONT ENGINE · REAR DRIVE</small></div></div>
+      <div class="menu-bottom"><span>01 — SELECTED VEHICLE</span><span>ENVIRONMENT // HIGHWAY</span><span>BUILD 0.1.0 — WEB DEMO</span></div>
+    </section>
+
+    <section id="hud" class="hud hidden">
+      <div class="hud-left">
+        <div class="hud-chip"><span class="live-dot"></span> LIVE DRIVE</div>
+        <div class="hud-stat"><small>DISTANCE</small><strong id="distance">0000<span>m</span></strong></div>
+        <div class="hud-stat"><small>BEST SPEED</small><strong id="top-speed">000<span>km/h</span></strong></div>
+      </div>
+      <div class="speed-panel">
+        <div class="gear-label">GEAR <strong id="gear">1</strong></div>
+        <div class="speed-number" id="speed">000</div>
+        <div class="speed-unit">KM / H</div>
+        <div class="speed-track"><div id="speed-fill"></div></div>
+      </div>
+      <div class="hud-right">
+        <button id="pause-button" class="pause-button">Ⅱ <span>PAUSE</span></button>
+        <div class="control-hint"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>DRIVE</span></div>
+      </div>
+      <div class="mobile-controls">
+        <button data-control="left">◀</button><button data-control="brake">▼</button><button data-control="accelerate">▲</button><button data-control="right">▶</button>
+      </div>
+    </section>
+
+    <section id="pause-screen" class="overlay-screen hidden">
+      <div class="modal-card"><p class="eyebrow">TAKE A BREATHER</p><h2>DRIVE<br><em>PAUSED.</em></h2><button id="resume-button" class="primary-button">RESUME DRIVE <span>↗</span></button><button id="restart-button" class="secondary-button">RESTART SESSION</button></div>
+    </section>
+
+    <section id="crash-screen" class="overlay-screen hidden">
+      <div class="modal-card"><p class="eyebrow">SESSION COMPLETE</p><h2>GOOD<br><em>RUN.</em></h2><p class="result-line">DISTANCE <strong id="final-distance">0 m</strong></p><button id="retry-button" class="primary-button">DRIVE AGAIN <span>↗</span></button></div>
+    </section>
+    <footer class="footer"><span>REALDRIVE 3D</span><span>DESIGNED FOR THE LOVE OF DRIVING</span></footer>
+  </main>
+  <script type="module" src="./game.js"></script>
+</body>
+</html>
