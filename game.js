@@ -163,7 +163,7 @@ function startSound(){
   }catch(e){console.info('Audio unavailable',e);}
 }
 function updateSound(){
-  if(engineOsc&&audioContext){engineOsc.frequency.setTargetAtTime(48+state.speed*1.15,audioContext.currentTime,.08);engineGain.gain.setTargetAtTime(state.active&&!state.paused?.025:0,audioContext.currentTime,.12);}
+  if(engineOsc&&audioContext){engineOsc.frequency.setTargetAtTime(48+state.speed*1.15,audioContext.currentTime,.08);engineGain.gain.setTargetAtTime(state.active && !state.paused ? 0.025 : 0,audioContext.currentTime,.12);}
 }
 function showScreen(which){
   menu.classList.toggle('hidden',which!=='menu');
